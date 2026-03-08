@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DR Logistics - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="dashboard" class="dashboard hidden">
+        <div class="dashboard-header">
+            <div class="header-left">
+                <i class="fas fa-truck-moving"></i>
+                <h1 id="companyName">Mi Empresa</h1>
+            </div>
+            <div class="header-right">
+                <span class="badge" id="levelBadge">Nv. 1</span>
+                <button class="close-btn" id="closeBtn"><i class="fas fa-times"></i></button>
+            </div>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="reputation">0</span>
+                    <span class="stat-label">Reputación</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-vault"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="vaultBalance">$0</span>
+                    <span class="stat-label">Bóveda</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-truck"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="fleetCount">0</span>
+                    <span class="stat-label">Vehículos</span>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-map-marked-alt"></i></div>
+                <div class="stat-info">
+                    <span class="stat-value" id="territoryCount">0</span>
+                    <span class="stat-label">Territorios</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-tabs">
+            <button class="tab active" data-tab="contracts"><i class="fas fa-file-contract"></i> Contratos</button>
+            <button class="tab" data-tab="fleet"><i class="fas fa-truck"></i> Flota</button>
+            <button class="tab" data-tab="territories"><i class="fas fa-map"></i> Territorios</button>
+            <button class="tab" data-tab="transactions"><i class="fas fa-receipt"></i> Transacciones</button>
+        </div>
+
+        <div class="dashboard-content">
+            <!-- Contracts Tab -->
+            <div class="tab-content active" id="tab-contracts">
+                <div class="content-header">
+                    <h2>Contratos Recientes</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Recompensa</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contractsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Fleet Tab -->
+            <div class="tab-content" id="tab-fleet">
+                <div class="content-header">
+                    <h2>Estado de la Flota</h2>
+                </div>
+                <div class="fleet-grid" id="fleetGrid"></div>
+            </div>
+
+            <!-- Territories Tab -->
+            <div class="tab-content" id="tab-territories">
+                <div class="content-header">
+                    <h2>Mapa de Territorios</h2>
+                </div>
+                <div class="territories-list" id="territoriesList"></div>
+            </div>
+
+            <!-- Transactions Tab -->
+            <div class="tab-content" id="tab-transactions">
+                <div class="content-header">
+                    <h2>Historial de Transacciones</h2>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Monto</th>
+                                <th>Descripción</th>
+                                <th>Fecha</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
